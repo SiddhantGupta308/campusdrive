@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusDrive | Secure File Vault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <h2>☁ CampusDrive</h2>
+            <p>SECURE FILE VAULT</p>
+            <nav>
+                <button onclick="showDashboard()">Dashboard</button>
+                <button onclick="showFiles()">My Files</button>
+                <button onclick="showActivity()">Activity</button>
+            </nav>
+            <button class="logout" onclick="logout()">Logout</button>
+        </aside>
+
+        <main class="main">
+            <header>
+                <div>
+                    <h1>Dashboard</h1>
+                    <p>Welcome to your secure workspace.</p>
+                </div>
+                <span id="userName">Guest</span>
+            </header>
+
+            <section id="authSection" class="panel">
+                <h2>Welcome to CampusDrive</h2>
+                <input id="email" placeholder="Email">
+                <input id="password" type="password" placeholder="Password">
+                <button onclick="login()">Login</button>
+                <p id="authMessage"></p>
+            </section>
+
+            <section id="dashboard" hidden>
+                <div class="stats">
+                    <div class="panel">
+                        <p>Storage Used</p>
+                        <h2 id="storageUsed">0 MB</h2>
+                    </div>
+                    <div class="panel">
+                        <p>Storage Available</p>
+                        <h2 id="storageRemaining">15 MB</h2>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Upload a File</h2>
+                    <input type="file" id="fileInput">
+                    <button onclick="uploadFile()">Upload File</button>
+                    <p id="uploadMessage"></p>
+                </div>
+
+                <div class="panel">
+                    <h2>Your Files</h2>
+                    <button onclick="loadFiles()">Refresh Files</button>
+                    <div id="fileList"></div>
+                </div>
+            </section>
+
+            <section id="activitySection" class="panel" hidden>
+                <h2>Recent Activity</h2>
+                <div id="activityList"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
